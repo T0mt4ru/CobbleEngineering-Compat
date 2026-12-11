@@ -8,6 +8,8 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "sky_tumblestone_balls",
   "key": {
     "b": {
       "item": "cobblemon:white_apricorn"

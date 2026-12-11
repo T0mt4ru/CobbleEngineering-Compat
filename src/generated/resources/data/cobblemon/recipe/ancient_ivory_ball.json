@@ -8,6 +8,7 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "equipment",
   "group": "basic_ancient_balls",
   "key": {
     "b": {

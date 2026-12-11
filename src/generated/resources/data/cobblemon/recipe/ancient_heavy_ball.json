@@ -8,6 +8,8 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "black_tumblestone_balls",
   "key": {
     "b": {
       "item": "cobblemon:black_apricorn"

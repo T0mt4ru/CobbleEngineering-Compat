@@ -8,6 +8,8 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "apricorn_balls",
   "key": {
     "b": {
       "item": "cobblemon:white_apricorn"

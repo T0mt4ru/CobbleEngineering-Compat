@@ -8,6 +8,8 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "ultra_balls",
   "key": {
     "b": {
       "item": "cobblemon:black_apricorn"
