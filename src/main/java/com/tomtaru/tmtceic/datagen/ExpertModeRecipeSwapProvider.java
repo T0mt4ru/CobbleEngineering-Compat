@@ -1,17 +1,17 @@
 package com.tomtaru.tmtceic.datagen;
 
 import com.cobblemon.mod.common.CobblemonItems;
-import com.tomtaru.tmtceic.datagen.recipeproviders.Dexes;
+import com.tomtaru.tmtceic.datagen.recipeproviders.Dexes.BallDex;
 import com.tomtaru.tmtceic.datagen.recipeproviders.ExpertModeRecipeSwap;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+
+import static com.tomtaru.tmtceic.datagen.recipeproviders.Dexes.getItem;
 
 public class ExpertModeRecipeSwapProvider implements DataProvider {
 
@@ -25,10 +25,10 @@ public class ExpertModeRecipeSwapProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> futures = new ArrayList<>();
 
-        for (Dexes.AllPokeBalls entry : Dexes.ALLPOKEBALLDEX) {
-            String path = BuiltInRegistries.ITEM.getKey(entry.pokeballs()).getPath();
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("cobblemon", path);
-            futures.add(ExpertModeRecipeSwap.apply(cache, packOutput, CobblemonItems.class, id));
+        for (BallDex ball : BallDex.BALLDEX) {
+
+            getItem(ball.id());
+            futures.add(ExpertModeRecipeSwap.apply(cache, packOutput, CobblemonItems.class, ball.id()));
         }
 
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));

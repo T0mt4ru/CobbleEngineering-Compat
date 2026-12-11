@@ -106,7 +106,7 @@ dependencies {
 
     implementation "curse.maven:kotlinforforge-351264:8335665"
 
-    implementation "curse.maven:cobblemon-687131:7553231"
+    implementation "curse.maven:cobblemon-687131:9341850"
 
 }
 

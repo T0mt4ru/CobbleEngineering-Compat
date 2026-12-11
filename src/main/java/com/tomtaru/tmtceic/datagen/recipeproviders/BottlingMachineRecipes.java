@@ -4,13 +4,8 @@ import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import blusunrize.immersiveengineering.api.crafting.TagOutputList;
-import com.cobblemon.mod.common.CobblemonItems;
-import com.tomtaru.tmtceic.Tmtceic;
-
 import com.tomtaru.tmtceic.registry.ModAprigels;
 import com.tomtaru.tmtceic.registry.ModItems;
-import net.minecraft.core.registries.BuiltInRegistries;
-
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
@@ -19,54 +14,56 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 import java.util.List;
 
+import static com.tomtaru.tmtceic.datagen.recipeproviders.Dexes.*;
+
 public class BottlingMachineRecipes {
 
     public static final IngredientWithSize containerBottle = new IngredientWithSize(Ingredient.of(Items.GLASS_BOTTLE), 1);
     public static final IngredientWithSize frameAluminum = new IngredientWithSize(Ingredient.of(ModItems.ALUMINUM_POKEBALL_FRAME.get()), 1);
     public static final IngredientWithSize frameNetherite = new IngredientWithSize(Ingredient.of(ModItems.NETHERITE_POKEBALL_FRAME.get()), 1);
-    
+
     public static final int fluidAmountQuarterBucket = 250;
     public static final int fluidAmountEighthBucket = 125;
 
+    private static List<TagOutput> itemOutput(ResourceLocation itemId) {
+        return List.of(new TagOutput(getItem(itemId)));
+    }
+
+    private static SizedFluidIngredient sizedFluid(ResourceLocation fluidId, int amount) {
+        return SizedFluidIngredient.of(getFluid(fluidId), amount);
+    }
 
     public static void build(RecipeOutput output) {
 
-        for (String potion : Dexes.POTIONDEX) {
-
-            ResourceLocation potionItemID = ResourceLocation.fromNamespaceAndPath("cobblemon", potion);
-            List<TagOutput> potionItem = List.of(new TagOutput(BuiltInRegistries.ITEM.get(potionItemID)));
-
-            ResourceLocation potionFluidID = ResourceLocation.fromNamespaceAndPath(Tmtceic.MODID, potion);
-            SizedFluidIngredient potionFluid = SizedFluidIngredient.of(BuiltInRegistries.FLUID.get(potionFluidID), fluidAmountQuarterBucket);
-
-            generateBottlingRecipe(output, potionItem, containerBottle, potionFluid, "potions/" + potion);
+        for (PotionDex potion : PotionDex.POTIONDEX) {
+            generateBottlingRecipe(output,
+                    itemOutput(potion.potionItem()),
+                    containerBottle,
+                    sizedFluid(potion.potionFluid(), fluidAmountQuarterBucket),
+                    potion.recipeName()
+            );
         }
 
-        for (String ball : Dexes.APRIDEX) {
-            ResourceLocation ballItemID = ResourceLocation.fromNamespaceAndPath("cobblemon", Dexes.APRICORN_TO_BALL.get(ball) + "_ball");
-            List<TagOutput> ballItem = List.of(new TagOutput(BuiltInRegistries.ITEM.get(ballItemID)));
-
-            ResourceLocation aprigelID = ResourceLocation.fromNamespaceAndPath(Tmtceic.MODID, ball + "_aprigel");
-            SizedFluidIngredient aprigel = SizedFluidIngredient.of(BuiltInRegistries.FLUID.get(aprigelID), fluidAmountEighthBucket);
-
-            generateBottlingRecipe(output, ballItem, frameAluminum, aprigel, "balls/" + Dexes.APRICORN_TO_BALL.get(ball) + "_ball_from_frame");
+        for (ApricornDex apricorn : ApricornDex.APRICORNDEX) {
+            generateBottlingRecipe(output,
+                    itemOutput(apricorn.basicBallItem()),
+                    frameAluminum,
+                    sizedFluid(apricorn.aprigelFluid(), fluidAmountEighthBucket),
+                    "balls/" + apricorn.basicBall() + "_ball_from_frame"
+            );
         }
 
-        for (String ball : Dexes.ADVANCEDBALLDEX) {
-            ResourceLocation ballItemID = ResourceLocation.fromNamespaceAndPath("cobblemon", ball + "_ball");
-            List<TagOutput> ballItem = List.of(new TagOutput(BuiltInRegistries.ITEM.get(ballItemID)));
-
-            ResourceLocation frameID = ResourceLocation.fromNamespaceAndPath("cobblemon", Dexes.ADVANCEDBALL_TO_FRAME.get(ball) + "_ball");
-            IngredientWithSize frameItem = new IngredientWithSize(Ingredient.of(BuiltInRegistries.ITEM.get(frameID)), 1);
-
-            ResourceLocation aprigelID = ResourceLocation.fromNamespaceAndPath(Tmtceic.MODID,  Dexes.ADVANCEDBALL_TO_SPRAY.get(ball) + "_aprigel");
-            SizedFluidIngredient aprigel = SizedFluidIngredient.of(BuiltInRegistries.FLUID.get(aprigelID), fluidAmountEighthBucket);
-
-            generateBottlingRecipe(output, ballItem, frameItem, aprigel, "balls/"+ ball + "_ball_from_" + Dexes.ADVANCEDBALL_TO_FRAME.get(ball));
+        for (AdvancedBallDex ball : AdvancedBallDex.ADVANCEDBALLDEX) {
+            generateBottlingRecipe(output,
+                    itemOutput(ball.ballItem()),
+                    new IngredientWithSize(getIngredient(ball.frameItem()), 1),
+                    sizedFluid(ball.aprigelFluid(), fluidAmountEighthBucket),
+                    ball.recipeName()
+            );
         }
 
         generateBottlingRecipe(output,
-                List.of(new TagOutput(CobblemonItems.MASTER_BALL)),
+                itemOutput(ModDex.CM.id("master_ball")),
                 frameNetherite,
                 SizedFluidIngredient.of(ModAprigels.STELLAR_APRIGEL.source().get(), fluidAmountEighthBucket),
                 "balls/master_ball_from_netherite_frame"
@@ -89,7 +86,6 @@ public class BottlingMachineRecipes {
                 inputFluid
         );
 
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Tmtceic.MODID, "bottling/" + recipeName + "_in_bottling_machine");
-        bottlingOutput.accept(id, recipe, null);
+        bottlingOutput.accept(ModDex.TC.id("bottling/" + recipeName + "_in_bottling_machine"), recipe, null);
     }
 }
