@@ -1,0 +1,23 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "c:water"
+  },
+  "input": {
+    "item": "cobblemon:pauvillea"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:pauvillea"
+  },
+  "results": [
+    {
+      "count": 2,
+      "id": "cobblemon:pauvillea"
+    }
+  ],
+  "soil": {
+    "item": "minecraft:dirt"
+  },
+  "time": 1600
+}

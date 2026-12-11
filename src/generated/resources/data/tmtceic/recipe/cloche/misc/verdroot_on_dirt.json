@@ -1,0 +1,23 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "c:water"
+  },
+  "input": {
+    "item": "cobblemon:verdroot"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:verdroot"
+  },
+  "results": [
+    {
+      "count": 2,
+      "id": "cobblemon:verdroot"
+    }
+  ],
+  "soil": {
+    "item": "minecraft:dirt"
+  },
+  "time": 1600
+}

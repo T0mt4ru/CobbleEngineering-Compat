@@ -1,0 +1,23 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "c:water"
+  },
+  "input": {
+    "item": "cobblemon:voltaconia"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:voltaconia"
+  },
+  "results": [
+    {
+      "count": 2,
+      "id": "cobblemon:voltaconia"
+    }
+  ],
+  "soil": {
+    "item": "minecraft:dirt"
+  },
+  "time": 1600
+}

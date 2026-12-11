@@ -482,8 +482,49 @@ public final class Dexes {
                         new DropDex("medicinal_leek", 1, chanceLow)),
                 timeStandard, SoilDex.WATER, false);
 
+        public static final MiscDex POMOHANA = new MiscDex("pomohana", "pomohana", "pomohana",
+                ClocheRenderType.GENERIC,
+                List.of(new DropDex("pomohana", 2, chanceGuaranteed)),
+                timeStandard, SoilDex.DIRT, true);
+
+        public static final MiscDex PAUVILLEA = new MiscDex("pauvillea", "pauvillea", "pauvillea",
+                ClocheRenderType.GENERIC,
+                List.of(new DropDex("pauvillea", 2, chanceGuaranteed)),
+                timeStandard, SoilDex.DIRT, true);
+
+        public static final MiscDex LOBAILA = new MiscDex("lobaila", "lobaila", "lobaila",
+                ClocheRenderType.GENERIC,
+                List.of(new DropDex("lobaila", 2, chanceGuaranteed)),
+                timeStandard, SoilDex.DIRT, true);
+
+        public static final MiscDex WISTENSU = new MiscDex("wistensu", "wistensu", "wistensu",
+                ClocheRenderType.GENERIC,
+                List.of(new DropDex("wistensu", 2, chanceGuaranteed)),
+                timeStandard, SoilDex.DIRT, true);
+
+        public static final MiscDex VOLTACONIA = new MiscDex("voltaconia", "voltaconia", "voltaconia",
+                ClocheRenderType.GENERIC,
+                List.of(new DropDex("voltaconia", 2, chanceGuaranteed)),
+                timeStandard, SoilDex.DIRT, true);
+
+        public static final MiscDex VERDROOT = new MiscDex("verdroot", "verdroot", "verdroot",
+                ClocheRenderType.GENERIC,
+                List.of(new DropDex("verdroot", 2, chanceGuaranteed)),
+                timeStandard, SoilDex.DIRT, true);
+
+        public static final MiscDex MISTLEAF = new MiscDex("mistleaf", "mistleaf", "mistleaf",
+                ClocheRenderType.GENERIC,
+                List.of(new DropDex("mistleaf", 2, chanceGuaranteed)),
+                timeStandard, SoilDex.DIRT, true);
+
+        public static final MiscDex LUCIBELL = new MiscDex("lucibell", "lucibell", "lucibell",
+                ClocheRenderType.GENERIC,
+                List.of(new DropDex("lucibell", 2, chanceGuaranteed)),
+                timeStandard, SoilDex.DIRT, true);
+
         public static final List<MiscDex> MISCDEX = List.of(
-                VIVICHOKE, PEP_UP_FLOWER, HEARTY_GRAINS, GALARICA_NUTS, BIG_ROOT, ENERGY_ROOT, MEDICINAL_LEEK
+                VIVICHOKE, PEP_UP_FLOWER, HEARTY_GRAINS, GALARICA_NUTS, BIG_ROOT, ENERGY_ROOT, MEDICINAL_LEEK,
+                POMOHANA, PAUVILLEA, LOBAILA, WISTENSU, VOLTACONIA, VERDROOT, MISTLEAF, LUCIBELL
         );
 
         public ResourceLocation seedItem() {

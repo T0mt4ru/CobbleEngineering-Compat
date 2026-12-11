@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "c:water"
+  },
+  "input": {
+    "item": "cobblemon:pomohana"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:pomohana"
+  },
+  "results": [
+    {
+      "count": 2,
+      "id": "cobblemon:pomohana"
+    }
+  ],
+  "soil": {
+    "tag": "tmtceic:compat/rich_soil"
+  },
+  "time": 800
+}
