@@ -87,6 +87,8 @@ public final class Dexes {
                 TagKey.create(Registries.ITEM, ModDex.C.id("stones"))));
         public static final SoilDex MAGMA = new SoilDex("magma", () -> Ingredient.of(Items.MAGMA_BLOCK));
         public static final SoilDex WATER = new SoilDex("water", () -> Ingredient.of(Items.WATER_BUCKET));
+        public static final SoilDex BUDDING = new SoilDex("budding_block", ()-> Ingredient.of(
+                TagKey.create(Registries.ITEM, ModDex.C.id("budding_blocks"))));
 
         public Ingredient getIngredient() {
             return this.ingredient.get();
@@ -184,6 +186,51 @@ public final class Dexes {
 
         public String recipeName() {
             return "tumblestones/" + this.prefix + "tumblestone";
+        }
+    }
+
+    public record GemDex (String type) {
+        public static final GemDex NORMAL   = new GemDex("normal");
+        public static final GemDex FIRE     = new GemDex("fire");
+        public static final GemDex WATER    = new GemDex("water");
+        public static final GemDex GRASS    = new GemDex("grass");
+        public static final GemDex ELECTRIC = new GemDex("electric");
+        public static final GemDex ICE      = new GemDex("ice");
+        public static final GemDex FIGHTING = new GemDex("fighting");
+        public static final GemDex POISON   = new GemDex("poison");
+        public static final GemDex GROUND   = new GemDex("ground");
+        public static final GemDex FLYING   = new GemDex("flying");
+        public static final GemDex PSYCHIC  = new GemDex("psychic");
+        public static final GemDex BUG      = new GemDex("bug");
+        public static final GemDex ROCK     = new GemDex("rock");
+        public static final GemDex GHOST    = new GemDex("ghost");
+        public static final GemDex DRAGON   = new GemDex("dragon");
+        public static final GemDex DARK     = new GemDex("dark");
+        public static final GemDex STEEL    = new GemDex("steel");
+        public static final GemDex FAIRY    = new GemDex("fairy");
+
+        public static final List<GemDex> GEMDEX = List.of(
+                NORMAL, FIRE, WATER, GRASS, ELECTRIC, ICE, FIGHTING, POISON, GROUND, FLYING, PSYCHIC, BUG, ROCK,
+                GHOST, DRAGON, DARK, STEEL, FAIRY
+        );
+
+        public ResourceLocation gemItem() {
+            return ModDex.CM.id(this.type + "_gem");
+        }
+        public ResourceLocation gemBlock() {
+            return ModDex.CM.id(this.type + "_gem_block");
+        }
+
+        public ResourceLocation clusterItem() {
+            return ModDex.CM.id(this.type + "_gem_cluster");
+        }
+
+        public ResourceLocation clusterBlock() {
+            return clusterItem();
+        }
+
+        public String recipeName() {
+            return "gems/" + this.type + "_gem";
         }
     }
 
@@ -378,8 +425,6 @@ public final class Dexes {
         }
     }
 
-    // The "Evolutionstonedex". oreVariant is the extra ore type some stones have (dripstone, terracotta, nether),
-    // dustItem / dustLabel describe what crushing the stone itself gives, if anything.
     public record EvolutionStoneDex(String stoneName, String oreVariant, ResourceLocation dustItem, String dustLabel) {
         public static final EvolutionStoneDex DAWN    = new EvolutionStoneDex("dawn", NOVARIANT, NODUST, NODUSTLABEL);
         public static final EvolutionStoneDex DUSK    = new EvolutionStoneDex("dusk", NOVARIANT, NODUST, NODUSTLABEL);

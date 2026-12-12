@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "tmtceic:aprigels/stellar_aprigel"
+  },
+  "input": {
+    "item": "cobblemon:fire_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:fire_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:fire_gem"
+    }
+  ],
+  "soil": {
+    "item": "cobblemon:fire_gem_block"
+  },
+  "time": 1600
+}

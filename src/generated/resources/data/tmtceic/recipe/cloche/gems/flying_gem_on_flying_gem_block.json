@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "tmtceic:aprigels/stellar_aprigel"
+  },
+  "input": {
+    "item": "cobblemon:flying_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:flying_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:flying_gem"
+    }
+  ],
+  "soil": {
+    "item": "cobblemon:flying_gem_block"
+  },
+  "time": 1600
+}

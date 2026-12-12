@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "c:water"
+  },
+  "input": {
+    "item": "cobblemon:dark_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:dark_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:dark_gem_cluster"
+    },
+    {
+      "chance": 0.25,
+      "output": {
+        "id": "cobblemon:dark_gem"
+      }
+    }
+  ],
+  "soil": {
+    "tag": "c:budding_blocks"
+  },
+  "time": 3200
+}

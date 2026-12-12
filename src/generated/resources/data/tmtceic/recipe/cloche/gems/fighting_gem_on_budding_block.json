@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "c:water"
+  },
+  "input": {
+    "item": "cobblemon:fighting_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:fighting_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:fighting_gem_cluster"
+    },
+    {
+      "chance": 0.25,
+      "output": {
+        "id": "cobblemon:fighting_gem"
+      }
+    }
+  ],
+  "soil": {
+    "tag": "c:budding_blocks"
+  },
+  "time": 3200
+}

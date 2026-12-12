@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "tmtceic:aprigels/stellar_aprigel"
+  },
+  "input": {
+    "item": "cobblemon:ghost_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:ghost_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:ghost_gem"
+    }
+  ],
+  "soil": {
+    "item": "cobblemon:ghost_gem_block"
+  },
+  "time": 1600
+}

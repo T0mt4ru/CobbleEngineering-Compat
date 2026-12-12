@@ -27,7 +27,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         super(output, lookupProvider, blockTags, Tmtceic.MODID, existingFileHelper);
     }
 
-    // Keyed by apricorn colour, same as before.
+    // Keyed by apricorn colour
     public static final Map<String, TagKey<Item>> DT_APRICORN_TAGS = new HashMap<>();
 
     @Override

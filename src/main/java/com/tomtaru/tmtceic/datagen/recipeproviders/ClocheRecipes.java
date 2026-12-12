@@ -21,6 +21,7 @@ public class ClocheRecipes {
 
     private static final FluidIngredient fluidWater = FluidIngredient.tag(TagKey.create(Registries.FLUID, ModDex.C.id("water")));
     private static final FluidIngredient fluidLava = FluidIngredient.tag(TagKey.create(Registries.FLUID, ModDex.C.id("lava")));
+    private static final FluidIngredient fluidStellar =FluidIngredient.tag(TagKey.create(Registries.FLUID, ModDex.TC.id("aprigels/stellar_aprigel")));
 
     private static StackWithChance stack(ResourceLocation id, int count, float chance) {
         return new StackWithChance(new TagOutput(getItem(id), count), chance);
@@ -110,6 +111,31 @@ public class ClocheRecipes {
                     timeDoubled,
                     getClocheRenderFunction(ClocheRenderType.GENERIC, tumble.clusterBlock()),
                     tumble.recipeName() + "_on_" + SoilDex.MAGMA.soilLabel()
+            );
+        }
+
+        for (GemDex gem : GemDex.GEMDEX) {
+            generateClocheRecipe(output,
+                    getIngredient(gem.gemItem()),
+                    List.of(stack(gem.clusterItem(), 1, chanceGuaranteed),
+                            stack(gem.gemItem(), 1, chanceLow)),
+                    SoilDex.BUDDING.getIngredient(),
+                    fluidWater,
+                    timeDoubled,
+                    getClocheRenderFunction(ClocheRenderType.GENERIC, gem.clusterBlock()),
+                    gem.recipeName() + "_on_" + SoilDex.BUDDING.soilLabel()
+        );
+        }
+
+        for (GemDex gem : GemDex.GEMDEX) {
+            generateClocheRecipe(output,
+                    getIngredient(gem.gemItem()),
+                    List.of(stack(gem.gemItem(), 1, chanceGuaranteed)),
+                    getIngredient(gem.gemBlock()),
+                    fluidStellar,
+                    timeStandard,
+                    getClocheRenderFunction(ClocheRenderType.GENERIC, gem.clusterBlock()),
+                    gem.recipeName() + "_on_" + gem.gemBlock().getPath()
             );
         }
 

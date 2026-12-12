@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "tmtceic:aprigels/stellar_aprigel"
+  },
+  "input": {
+    "item": "cobblemon:psychic_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:psychic_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:psychic_gem"
+    }
+  ],
+  "soil": {
+    "item": "cobblemon:psychic_gem_block"
+  },
+  "time": 1600
+}

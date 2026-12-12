@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "tmtceic:aprigels/stellar_aprigel"
+  },
+  "input": {
+    "item": "cobblemon:bug_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:bug_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:bug_gem"
+    }
+  ],
+  "soil": {
+    "item": "cobblemon:bug_gem_block"
+  },
+  "time": 1600
+}

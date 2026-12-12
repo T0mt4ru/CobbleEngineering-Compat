@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "c:water"
+  },
+  "input": {
+    "item": "cobblemon:fire_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:fire_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:fire_gem_cluster"
+    },
+    {
+      "chance": 0.25,
+      "output": {
+        "id": "cobblemon:fire_gem"
+      }
+    }
+  ],
+  "soil": {
+    "tag": "c:budding_blocks"
+  },
+  "time": 3200
+}

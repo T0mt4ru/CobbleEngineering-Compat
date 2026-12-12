@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "tmtceic:aprigels/stellar_aprigel"
+  },
+  "input": {
+    "item": "cobblemon:fairy_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:fairy_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:fairy_gem"
+    }
+  ],
+  "soil": {
+    "item": "cobblemon:fairy_gem_block"
+  },
+  "time": 1600
+}

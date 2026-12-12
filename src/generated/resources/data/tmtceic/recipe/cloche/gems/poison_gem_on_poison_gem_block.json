@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "tmtceic:aprigels/stellar_aprigel"
+  },
+  "input": {
+    "item": "cobblemon:poison_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:poison_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:poison_gem"
+    }
+  ],
+  "soil": {
+    "item": "cobblemon:poison_gem_block"
+  },
+  "time": 1600
+}

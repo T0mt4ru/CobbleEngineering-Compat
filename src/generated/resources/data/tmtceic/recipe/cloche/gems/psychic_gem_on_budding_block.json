@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:cloche",
+  "fluid": {
+    "tag": "c:water"
+  },
+  "input": {
+    "item": "cobblemon:psychic_gem"
+  },
+  "render": {
+    "type": "immersiveengineering:generic",
+    "block": "cobblemon:psychic_gem_cluster"
+  },
+  "results": [
+    {
+      "id": "cobblemon:psychic_gem_cluster"
+    },
+    {
+      "chance": 0.25,
+      "output": {
+        "id": "cobblemon:psychic_gem"
+      }
+    }
+  ],
+  "soil": {
+    "tag": "c:budding_blocks"
+  },
+  "time": 3200
+}
