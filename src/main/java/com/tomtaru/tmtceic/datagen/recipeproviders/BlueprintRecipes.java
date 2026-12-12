@@ -29,8 +29,7 @@ public class BlueprintRecipes {
 
     public static void build(RecipeOutput output) {
 
-        generateBlueprintRecipe(
-                output,
+        generateBlueprintRecipe(output,
                 new TagOutput(ModItems.MOLD_POKEBALL_FRAME, 1),
                 List.of(
                         ingredient(TagKey.create(Registries.ITEM, ModDex.C.id("plates/steel")), 3),
@@ -40,9 +39,18 @@ public class BlueprintRecipes {
                 "mold_pokeball"
         );
 
+        generateBlueprintRecipe(output,
+                new TagOutput(ModItems.MOLD_UNETCHED_DISC, 1),
+                List.of(
+                        ingredient(TagKey.create(Registries.ITEM, ModDex.C.id("plates/steel")), 3),
+                        new IngredientWithSize(Ingredient.of(IEItems.Tools.WIRECUTTER.get()), 1)
+                ),
+                "molds",
+                "mold_unetched_disc"
+        );
+
         for (ApricornDex apricorn : ApricornDex.APRICORNDEX) {
-            generateBlueprintRecipe(
-                    output,
+            generateBlueprintRecipe(output,
                     new TagOutput(getItem(apricorn.ancientBallItem()), 4),
                     List.of(
                             ingredient(apricorn.fruitItem(), 2),
@@ -55,8 +63,7 @@ public class BlueprintRecipes {
         }
 
         for (AncientSkyDex ball : AncientSkyDex.ANCIENTSKYDEX) {
-            generateBlueprintRecipe(
-                    output,
+            generateBlueprintRecipe(output,
                     new TagOutput(getItem(ball.ballItem()), 4),
                     List.of(
                             ingredient(ApricornDex.WHITE.fruitItem(), 1),
@@ -70,8 +77,7 @@ public class BlueprintRecipes {
         }
 
         for (AncientBlackDex ball : AncientBlackDex.ANCIENTBLACKDEX) {
-            generateBlueprintRecipe(
-                    output,
+            generateBlueprintRecipe(output,
                     new TagOutput(getItem(ball.ballItem()), 4),
                     List.of(
                             ingredient(ApricornDex.BLACK.fruitItem(), 2),

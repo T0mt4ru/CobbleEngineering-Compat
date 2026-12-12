@@ -88,6 +88,8 @@ public class Tmtceic {
             event.accept(ModItems.MOON_STONE_DUST);
             event.accept(ModItems.SUN_STONE_DUST);
             event.accept(ModItems.SHINY_STONE_DUST);
+            event.accept(ModItems.MOLD_UNETCHED_DISC);
+            event.accept(ModItems.UNETCHED_DISC);
         }
 
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {

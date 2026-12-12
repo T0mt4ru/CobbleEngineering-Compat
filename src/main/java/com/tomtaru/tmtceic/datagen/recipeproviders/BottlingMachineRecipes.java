@@ -4,10 +4,13 @@ import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import blusunrize.immersiveengineering.api.crafting.TagOutputList;
+import blusunrize.immersiveengineering.common.fluids.IEFluid;
 import com.tomtaru.tmtceic.registry.ModAprigels;
 import com.tomtaru.tmtceic.registry.ModItems;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
@@ -21,6 +24,7 @@ public class BottlingMachineRecipes {
     public static final IngredientWithSize containerBottle = new IngredientWithSize(Ingredient.of(Items.GLASS_BOTTLE), 1);
     public static final IngredientWithSize frameAluminum = new IngredientWithSize(Ingredient.of(ModItems.ALUMINUM_POKEBALL_FRAME.get()), 1);
     public static final IngredientWithSize frameNetherite = new IngredientWithSize(Ingredient.of(ModItems.NETHERITE_POKEBALL_FRAME.get()), 1);
+    public static final IngredientWithSize unetchedDisc = new IngredientWithSize(Ingredient.of(ModItems.UNETCHED_DISC.get()), 1);
 
     public static final int fluidAmountQuarterBucket = 250;
     public static final int fluidAmountEighthBucket = 125;
@@ -67,6 +71,13 @@ public class BottlingMachineRecipes {
                 frameNetherite,
                 SizedFluidIngredient.of(ModAprigels.STELLAR_APRIGEL.source().get(), fluidAmountEighthBucket),
                 "balls/master_ball_from_netherite_frame"
+        );
+
+        generateBottlingRecipe(output,
+                itemOutput(ModDex.CM.id("blank_tm")),
+                unetchedDisc,
+                SizedFluidIngredient.of(TagKey.create(Registries.FLUID, ModDex.C.id("redstone_acid")), fluidAmountEighthBucket),
+                "blank_tm_from_silver_plate"
         );
     }
 

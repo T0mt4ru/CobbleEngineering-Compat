@@ -14,7 +14,8 @@ public class MetalPressRecipes {
 
     public static final int energyStandard = 3200;
 
-    public static final Item moldPokeball = ModItems.MOLD_POKEBALL_FRAME.get();
+    public static final Item moldPokeball   = ModItems.MOLD_POKEBALL_FRAME.get();
+    public static final Item moldDisc       = ModItems.MOLD_UNETCHED_DISC.get();
 
     public static void build(RecipeOutput output) {
 
@@ -46,6 +47,14 @@ public class MetalPressRecipes {
                 energyStandard,
                 "netherite_pokeball_frame"
         );
+
+        generateMetalPressRecipe(output,
+                new TagOutput(ModItems.UNETCHED_DISC, 2),
+                new IngredientWithSize(Ingredient.of(getIngotTag("silver")), 1),
+                moldDisc,
+                energyStandard,
+                "unetched_disc");
+
     }
 
     private static void generateMetalPressRecipe(RecipeOutput pressRecipe, TagOutput outputItem, IngredientWithSize inputItem, Item moldItem, int energy, String recipeName) {

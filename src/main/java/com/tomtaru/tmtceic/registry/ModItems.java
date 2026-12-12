@@ -14,6 +14,8 @@ public class ModItems {
     public static final DeferredItem<Item> MOON_STONE_DUST          = Tmtceic.ITEMS.registerSimpleItem("moon_stone_dust");
     public static final DeferredItem<Item> SHINY_STONE_DUST         = Tmtceic.ITEMS.registerSimpleItem("shiny_stone_dust");
     public static final DeferredItem<Item> SUN_STONE_DUST           = Tmtceic.ITEMS.registerSimpleItem("sun_stone_dust");
+    public static final DeferredItem<Item> MOLD_UNETCHED_DISC       = Tmtceic.ITEMS.registerSimpleItem("mold_unetched_disc");
+    public static final DeferredItem<Item> UNETCHED_DISC            = Tmtceic.ITEMS.registerSimpleItem("unetched_disc");
 
 
 }

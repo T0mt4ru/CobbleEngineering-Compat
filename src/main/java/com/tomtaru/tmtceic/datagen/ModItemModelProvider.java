@@ -20,6 +20,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.MOON_STONE_DUST.getId().getPath());
         simpleItem(ModItems.SHINY_STONE_DUST.getId().getPath());
         simpleItem(ModItems.SUN_STONE_DUST.getId().getPath());
+        simpleItem(ModItems.MOLD_UNETCHED_DISC.getId().getPath());
+        simpleItem(ModItems.UNETCHED_DISC.getId().getPath());
     }
 
     private void simpleItem(String name) {

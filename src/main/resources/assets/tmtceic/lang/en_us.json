@@ -46,6 +46,8 @@
   "block.tmtceic.full_restore": "Full Restore",
   "item.tmtceic.aluminum_pokeball_frame": "Aluminum Pokeball Frame",
   "item.tmtceic.mold_pokeball_frame": "Metal Press Mold: Pokeball Frame",
+  "item.tmtceic.mold_unetched_disc": "Metal Press Mold: Unetched Disc",
+  "item.tmtceic.unetched_disc": "Unetched Disc",
   "block.tmtceic.max_potion": "Max Potion",
   "block.tmtceic.max_elixir": "Max Elixir",
   "block.tmtceic.paralyze_heal": "Paralyze Heal",
